@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -93,7 +93,7 @@
         <div class="card">
           <h3>仲間と作り続ける</h3>
           <p>4人で乗換アプリを1年半開発し、バックエンドを担当して、いまも運用しています。次のアプリも開発中です。</p>
-          <div class="links"><a href="#work-hamakoku">はまこく →</a></div>
+          <div class="links"><a href="#work-hamakoku">はまこく →</a><a href="#work-petit-tour">Petit Tour →</a></div>
         </div>
             </div>
     </div>
@@ -103,7 +103,7 @@
   <section id="works">
     <div class="wrap">
       <h2>Works</h2>
-      <p class="sub">主な作品8つと、その他の制作物です。</p>
+      <p class="sub">主な作品を10個紹介します。</p>
 
       <!-- GoLD_ray -->
       <article class="work" id="work-goldray">
@@ -309,8 +309,35 @@
         </div>
       </article>
 
+      <!-- Petit Tour -->
+      <article class="work flip" id="work-petit-tour">
+        <div class="media">
+          <div class="shots">
+            <img src="assets/petit-tour-plan.webp" width="450" height="797" alt="Petit Tour の駿豆線の画面。上は駅とシェアサイクルのポートと寄り道先の地図、下は提案された旅程で、出発と到着の時刻、立ち寄り先の数、費用、消費カロリーの目安が並ぶ" loading="lazy">
+            <img src="assets/petit-tour-courses.webp" width="450" height="785" alt="駿豆線の寄り道コースの一覧。コースごとに、自転車の所要時間、区間、距離、登る高さ、滞在時間が書いてある" loading="lazy">
+          </div>
+          <p class="credit">左は駿豆線で提案された旅程、右は駿豆線の寄り道コースの一覧(スマホの画面)。<br>
+            地図: 地理院タイル、© OpenStreetMap contributors。データ: 公共交通オープンデータ(ODPT)ほか。</p>
+        </div>
+        <div class="body">
+          <h3>Petit Tour(鉄チャリたび)</h3>
+          <p class="tagline">電車とシェアサイクルで、途中下車して寄り道する旅程を提案する Web アプリ / チームで開発・アプリ全体を担当 / 開発中</p>
+          <p>
+            「最短ではなく、最良の寄り道を探す」アプリです。電車を幹、シェアサイクルを枝にして、決めた時刻までに旅を終えられるようにしながら、途中下車して自転車で寄り道する旅程を提案します。
+            はまこくの次の作品として、チームの意見をもらいながら、要件定義から設計・実装まで、アプリ全体を私が作っています。「公共交通オープンデータチャレンジ2026」にも出場します。
+          </p>
+          <ul>
+            <li>最初の版は伊豆箱根鉄道駿豆線。時刻表・運賃・シェアサイクルの空き台数から、寄り道を組み込んだ旅程を2〜3案出し、地図と時刻順の一覧で示す。昼食の時間も取り、近くの店をホットペッパーグルメの API で探して、おすすめとして添える</li>
+            <li>寄り道コースは、距離・登る高さ・立ち寄り先と一緒に地図に出す。2026年12月には駿豆線の5コースを実際に自転車で走って確かめ、分かったことを要件定義書とコースに反映した</li>
+            <li>旅行中は、アプリを開いているあいだだけ現在地を使い、今いる区間と次にすること(乗る列車、自転車を返すポート)を示す。疲れたら、近くの返却できるポートと、その最寄り駅から出る次の列車を探して、電車に切り替えられる</li>
+            <li>世田谷線とつながる路線、相鉄本線、東海道線、常磐線にも広げている。電波の弱い場所でも開けるよう、PWA にしている</li>
+          </ul>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Hono</span><span class="tag">MapLibre GL JS</span><span class="tag">Open Data (ODPT, GBFS)</span><span class="tag">PWA</span><span class="tag">Team Development</span></div>
+        </div>
+      </article>
+
       <!-- 2D BRDF -->
-      <article class="work flip" id="work-brdf">
+      <article class="work" id="work-brdf">
         <div class="media">
           <img src="assets/brdf-system.webp" width="785" height="603" alt="暗室に並ぶ、光源側とサンプル側の2台のロボットアームと、手前の分光放射計(SR-5100)。サンプルは右のロボットアームが持っている" loading="lazy">
         </div>
@@ -335,7 +362,7 @@
       </article>
 
       <!-- brdfkit -->
-      <article class="work" id="work-brdfkit">
+      <article class="work flip" id="work-brdfkit">
         <div class="media">
           <img class="contain" src="assets/brdfkit-leather.webp" width="1240" height="432" alt="同じ牛革を、2通りで描いた2枚。左はつや消し、右は半つやのクリアコートつき。表面の細かい凹凸に光が当たっている" loading="lazy">
           <img class="contain" src="assets/gallery/gilt_leather.webp" width="1240" height="432" alt="同じ牛革に金属の箔を貼って、昼光とランプの光で描いた2枚。各図の左半分は金箔、右半分は黄色いニスをかけた銀箔で、2つはよく似ている" loading="lazy">
@@ -359,18 +386,6 @@
           </div>
         </div>
       </article>
-
-      <!-- その他 -->
-      <h2 style="margin-top:48px;font-size:20px">その他の制作物</h2>
-      <div class="grid" style="margin-top:16px">
-        <div class="card">
-          <h3>鉄チャリたび(開発中)</h3>
-          <p>「最短ではなく、最良の寄り道を探す」Web アプリです。電車を幹、シェアサイクルを枝にして、到着時刻を守りながら、途中下車して自転車で寄り道する旅程を提案します。</p>
-          <p>最初の版は地方版(伊豆箱根鉄道駿豆線)です。時刻表・運賃・シェアサイクルの空き台数から旅程を探すほか、観光地や飲食店(ホットペッパーグルメの API)を組み込んだ、半日〜1日の寄り道コースを提案します。都会版として東急世田谷線とつながる路線も入れていて、電波の弱い場所でも開けるよう PWA にしています。</p>
-          <p>はまこくの次の作品として、チームの意見をもらいながら、要件定義から設計・実装まで、アプリ全体を私が作っています。今後は画面とサーバをチームで分担していく予定です。「公共交通オープンデータチャレンジ2026」にも出場します。</p>
-          <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Hono</span><span class="tag">MapLibre GL JS</span><span class="tag">Open Data (ODPT, GBFS)</span><span class="tag">Team Development</span></div>
-        </div>
-      </div>
     </div>
   </section>
 

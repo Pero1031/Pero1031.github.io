@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=17">
+  <link rel="stylesheet" href="../style.css?v=18">
 </head>
 <body>
 
@@ -92,7 +92,7 @@
         <div class="card">
           <h3>Keep building with a team</h3>
           <p>I handled the backend of a transit app that our team of four built over a year and a half and still runs. Our next app is in development.</p>
-          <div class="links"><a href="#work-hamakoku">Hamakoku →</a></div>
+          <div class="links"><a href="#work-hamakoku">Hamakoku →</a><a href="#work-petit-tour">Petit Tour →</a></div>
         </div>
             </div>
     </div>
@@ -102,7 +102,7 @@
   <section id="works">
     <div class="wrap">
       <h2>Works</h2>
-      <p class="sub">Eight main projects, and a few other things I have made.</p>
+      <p class="sub">Ten main projects.</p>
 
       <!-- GoLD_ray -->
       <article class="work" id="work-goldray">
@@ -308,8 +308,35 @@
         </div>
       </article>
 
+      <!-- Petit Tour -->
+      <article class="work flip" id="work-petit-tour">
+        <div class="media">
+          <div class="shots">
+            <img src="../assets/petit-tour-plan.webp" width="450" height="797" alt="Petit Tour on the Sunzu Line. Top: a map of stations, bike-share ports and places to stop. Bottom: a proposed trip with its departure and arrival times, number of stops, cost and an estimate of the calories burned" loading="lazy">
+            <img src="../assets/petit-tour-courses.webp" width="450" height="785" alt="The list of detour courses on the Sunzu Line, each with its riding time, section, distance, climb and time spent at the stops" loading="lazy">
+          </div>
+          <p class="credit">Left: a proposed trip on the Sunzu Line. Right: the list of detour courses on the Sunzu Line. Phone screens, in Japanese.<br>
+            Map: GSI tiles, © OpenStreetMap contributors. Data: Open Data for Public Transportation (ODPT) and others.</p>
+        </div>
+        <div class="body">
+          <h3>Petit Tour (Tetsu-Chari Tabi)</h3>
+          <p class="tagline">A web app that plans trips by train and bike share, with detours along the way / team project, whole app / in development</p>
+          <p>
+            Petit Tour finds the best detour rather than the fastest route. With trains as the trunk and bike share as the branches, it plans trips where you get off partway and explore by bike, while still arriving on time.
+            As the follow-up to Hamakoku, I am building the whole app, from requirements through design and implementation, with feedback from the team. We are also entering the Open Data Challenge for Public Transportation 2026.
+          </p>
+          <ul>
+            <li>The first version covers the Izuhakone Railway Sunzu Line. From timetables, fares and live bike-share availability, it proposes two or three trips with detours and shows each on the map and as a timeline. It also leaves time for lunch and suggests a restaurant nearby (from the Hot Pepper Gourmet API)</li>
+            <li>Detour courses appear on the map with their distance, climb and stops. In December 2026 we rode five of the Sunzu Line courses by bike and fed what we found back into the requirements and the courses</li>
+            <li>During the trip, the app uses your location only while it is open, and shows the current leg and what to do next (the train to catch, the port to return the bike to). If you get tired, it finds a nearby port where you can return the bike and the next train from the station closest to it, and switches the rest of the trip to the train</li>
+            <li>It also covers the lines connected to the Tokyu Setagaya Line, the Sotetsu Main Line, the Tokaido Line and the Joban Line. It is a PWA, so it opens even where the signal is weak</li>
+          </ul>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Hono</span><span class="tag">MapLibre GL JS</span><span class="tag">Open Data (ODPT, GBFS)</span><span class="tag">PWA</span><span class="tag">Team Development</span></div>
+        </div>
+      </article>
+
       <!-- 2D BRDF -->
-      <article class="work flip" id="work-brdf">
+      <article class="work" id="work-brdf">
         <div class="media">
           <img src="../assets/brdf-system.webp" width="785" height="603" alt="Two robot arms, one for the light and one for the sample, in a dark room, with the spectroradiometer (SR-5100) in the foreground. The sample is held by the right arm" loading="lazy">
         </div>
@@ -334,7 +361,7 @@
       </article>
 
       <!-- brdfkit -->
-      <article class="work" id="work-brdfkit">
+      <article class="work flip" id="work-brdfkit">
         <div class="media">
           <img class="contain" src="../assets/brdfkit-leather.webp" width="1240" height="432" alt="The same cowhide rendered two ways: matte on the left, with a satin clear coat on the right. The fine grain catches the light" loading="lazy">
           <img class="contain" src="../assets/gallery/gilt_leather.webp" width="1240" height="432" alt="The same cowhide with metal leaf on the raised grain, under daylight and under a lamp. In each picture the left half is gold leaf and the right half is silver leaf under a yellow varnish, and the two look alike" loading="lazy">
@@ -358,18 +385,6 @@
           </div>
         </div>
       </article>
-
-      <!-- Others -->
-      <h2 style="margin-top:48px;font-size:20px">Other projects</h2>
-      <div class="grid" style="margin-top:16px">
-        <div class="card">
-          <h3>Tetsu-Chari Tabi (in development)</h3>
-          <p>A web app that finds the best detour rather than the fastest route. With trains as the trunk and bike share as the branches, it plans trips where you get off partway and explore by bike, while still arriving on time.</p>
-          <p>The first version covers a rural line (the Izuhakone Railway Sunzu Line). Besides planning trips from timetables, fares and live bike-share availability, it suggests half-day to full-day detour courses that include sights and restaurants (from the Hot Pepper Gourmet API). An urban version covers lines connected to the Tokyu Setagaya Line, and the app is a PWA, so it opens even where the signal is weak.</p>
-          <p>As the follow-up to Hamakoku, I am building the whole app, from requirements through design and implementation, with feedback from the team; the team will take on parts of the UI and server going forward. We are also entering the Open Data Challenge for Public Transportation 2026.</p>
-          <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Hono</span><span class="tag">MapLibre GL JS</span><span class="tag">Open Data (ODPT, GBFS)</span><span class="tag">Team Development</span></div>
-        </div>
-      </div>
     </div>
   </section>
 

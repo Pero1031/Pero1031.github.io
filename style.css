@@ -141,6 +141,9 @@ section .sub { color: var(--muted); margin: 0 0 32px; }
   width: calc(50% - 6px); height: auto; object-fit: contain;
   border-radius: 10px; border: 1px solid var(--line);
 }
+/* 画面写真の下に出典を置くときは、写真を上下の中央に寄せ、出典が隠れないようにする */
+.work .media:has(.shots + .credit) { display: flex; flex-direction: column; justify-content: center; }
+.work .media .shots:has(+ .credit) { height: auto; padding-bottom: 4px; }
 .role-label { color: var(--accent) !important; font-weight: 700; margin: 6px 0 6px !important; font-size: 14px !important; }
 
 /* ---------- small cards ---------- */
