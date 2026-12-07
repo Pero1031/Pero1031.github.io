@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hamakoku Details | So Kohinata Portfolio</title>
-  <meta name="description" content="Details and architecture of Hamakoku, a transit app that guides you by the fastest route from Yokohama National University to Yokohama Station.">
+  <meta name="description" content="Details and architecture of Hamakoku, a transit app that finds the fastest route from Yokohama National University to Yokohama Station.">
   <link rel="canonical" href="https://pero1031.github.io/en/works/hamakoku.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="So Kohinata Portfolio">
   <meta property="og:title" content="Hamakoku Details | So Kohinata Portfolio">
-  <meta property="og:description" content="Details and architecture of Hamakoku, a transit app that guides you by the fastest route from Yokohama National University to Yokohama Station.">
+  <meta property="og:description" content="Details and architecture of Hamakoku, a transit app that finds the fastest route from Yokohama National University to Yokohama Station.">
   <meta property="og:url" content="https://pero1031.github.io/en/works/hamakoku.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://pero1031.github.io/assets/ogp.jpg">
@@ -49,11 +49,11 @@
 
     <p class="eyebrow">Work / Team Project</p>
     <h1>Hamakoku (team 301)</h1>
-    <p class="lead">A transit app that guides you by the fastest route from Yokohama National University to Yokohama Station.</p>
+    <p class="lead">A transit app that finds the fastest route from Yokohama National University to Yokohama Station.</p>
     <div class="facts">
       <span class="fact">Team of 4</span>
       <span class="fact">1.5 years (ongoing)</span>
-      <span class="fact">Role: backend overall</span>
+      <span class="fact">Role: the whole backend</span>
       <span class="fact">Entering the Open Data Challenge for Public Transportation 2026</span>
     </div>
     <div class="btns" style="margin-top:20px">
@@ -69,7 +69,7 @@
         <div class="fig-light">
           <img src="../../assets/hamakoku-why-modals.webp" width="1752" height="782" alt="A diagram of ways to get from Yokohama National University to Yokohama Station: walking, rental bikes, Sotetsu buses, city buses, the municipal subway and the Sotetsu Line, a mix of several public transport options" loading="lazy">
         </div>
-        <figcaption>From the university to Yokohama Station, there are many ways to go: walking, rental bikes, buses, the subway and the Sotetsu Line. We wanted to answer "which one gets me there fastest?" on the spot. (The diagram's labels are in Japanese.)</figcaption>
+        <figcaption>From the university to Yokohama Station, there are many ways to go: walking, bike share, buses, the subway and the Sotetsu Line. We wanted to answer "which one gets me there fastest?" on the spot. (The diagram's labels are in Japanese.)</figcaption>
       </figure>
       <figure>
         <div class="fig-light">
@@ -95,7 +95,7 @@
 
     <!-- ===== My role ===== -->
     <h2>My role</h2>
-    <p class="sub">I was responsible for the backend overall.</p>
+    <p class="sub">I was responsible for the whole backend.</p>
     <div class="grid">
       <div class="card">
         <h3>The part that finds the shortest route</h3>
@@ -225,7 +225,7 @@
           <span class="tag">Vite</span><span class="tag">express-validator</span>
           <span class="tag">helmet</span>
         </div>
-        <p class="note">Late-night times past 24:00, such as "25:30", are handled as values that do not wrap back to 0 partway through.</p>
+        <p class="note">Late-night times past 24:00, such as "25:30", are kept as they are instead of wrapping to the next day.</p>
       </div>
     </div>
 

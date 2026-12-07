@@ -52,7 +52,7 @@
     <p class="en" lang="en">Measured, Perceived, Rendered.</p>
     <p class="lead">
       I study how faithfully methods that reconstruct or generate 3D from images reproduce the way real light behaves, judged against both physically based ground truth and human perception.
-      I implemented 3D Gaussian Splatting, 4DGS and diffusion models from scratch in PyTorch and studied where, and why, they break on gloss, motion and translucency. For example, a single-image-to-3D model (Zero-1-to-3) encodes translucency internally, yet does not use it when it generates the unseen side.
+      I implemented 3D Gaussian Splatting, 4DGS and diffusion models from scratch in PyTorch and studied where, and why, they fail on glossy, moving and translucent objects. For example, a single-image-to-3D model (Zero-1-to-3) encodes translucency internally, yet does not use it when it generates the unseen side.
       For the ground truth, I wrote a renderer from scratch in C++ that computes light wavelength by wavelength, and validated it against Mitsuba 3. In my master's research, I run vision experiments on the cues people use to perceive translucent materials.
       Outside research, I built a transit app with a team of four over a year and a half, handling the backend; it is still in service.
     </p>
@@ -71,7 +71,7 @@
       <div class="grid five">
         <div class="card">
           <h3>Reconstruct 3D from images</h3>
-          <p>I implemented 3D Gaussian Splatting and 4DGS from scratch in PyTorch and tested them against ground truth on glossy surfaces, moving scenes and new lighting.</p>
+          <p>I implemented 3D Gaussian Splatting and 4DGS from scratch in PyTorch, tested them against ground truth on glossy, moving and translucent objects, and found why they fail. For objects that move rigidly, I also found a fix.</p>
           <div class="links"><a href="#work-3dgs-toy">3DGS from scratch →</a><a href="#work-3dgs">3DGS relighting →</a></div>
         </div>
         <div class="card">
@@ -155,7 +155,7 @@
           <h3>Captured objects and 3D Gaussian Splatting</h3>
           <p class="tagline">Bringing 3D captured from photos into GoLD_rayt and rendering it with physically computed light / a GoLD_rayt feature</p>
           <p>
-            From photos taken from many viewpoints, 3D Gaussian Splatting (3DGS) learns how a scene looked under the light at capture time. It stores no physical properties such as reflectance or scattering, so it breaks when the lighting changes.
+            From photos taken from many viewpoints, 3D Gaussian Splatting (3DGS) learns how a scene looked under the light at capture time. It stores no physical properties such as reflectance or scattering, so it cannot show the scene under new lighting.
             I built a way to bring these captures into GoLD_rayt.
           </p>
           <ul>
@@ -174,30 +174,29 @@
       <!-- 3DGS from scratch -->
       <article class="work" id="work-3dgs-toy">
         <div class="media">
-          <img class="contain narrow" src="../assets/gs-gloss-motion.webp" width="256" height="784" alt="A glossy bunny turning, seen from a fixed view. From the top: the ground truth, 4DGS-DR, and 4DGS-DR with its motion and normals pinned" loading="lazy">
+          <img class="contain narrow" src="../assets/gs-gloss-objframe.webp" width="256" height="768" alt="A glossy object turning, seen from a fixed view. From the top: the ground truth, 4DGS-DR with a learned deformation, and the same reflection model trained in the object's own frame" loading="lazy">
           <p class="credit">
-            A turning glossy object seen from a fixed view not used in training. From the top: the ground truth (a render), 4DGS-DR, and 4DGS-DR with fixes that pin its motion and normals. In the truth the highlights slide over the surface; in the trained models they stay attached to it.<br>
-            Model: Stanford Bunny (<a href="https://graphics.stanford.edu/data/3Dscanrep/" target="_blank" rel="noopener">Stanford 3D Scanning Repository</a>). Modifications: holes filled, texture and material applied, and rendered.
+            A turning glossy object seen from a fixed view not used in training. From the top: the ground truth (a render), 4DGS-DR with a learned deformation, and the same reflection model trained in the object's own frame. In the middle the highlights are blurred and painted onto the surface; at the bottom they slide over it as in the truth.
           </p>
         </div>
         <div class="body">
-          <h3>3D Gaussian Splatting from scratch, and where it breaks</h3>
-          <p class="tagline">3DGS and 4DGS written from scratch in PyTorch and tested against ground truth on glossy surfaces and moving scenes</p>
+          <h3>3D Gaussian Splatting from scratch, and where it fails</h3>
+          <p class="tagline">3DGS and 4DGS written from scratch in PyTorch and tested against ground truth on glossy, moving and translucent objects to find why they fail and, for rigid motion, how to fix it</p>
           <p>
             Everything is in PyTorch with no external 3DGS library, including the differentiable rasterizer that the official implementation writes in CUDA.
             I test it against ground-truth images from GoLD_rayt and against scenes whose motion is known exactly.
           </p>
           <ul>
             <li>On public data (D-NeRF), 4DGS reproduces a person's motion at 34.7 dB PSNR. The rasterizer matches a naive per-pixel reference in both images and gradients</li>
-            <li>A gold statue scores 16 to 17 dB lower PSNR than a diffuse one of the same shape and lighting. It is just as bad on the training views, so the cause is limited expressiveness, not poor generalization; a higher spherical-harmonics degree does not help</li>
             <li>On gray objects of the kind used in gloss-perception studies, 3DGS reproduces only about a tenth of the highlights on a sharp coat. Adding a predictor of perceived gloss (learned from CLIP features) to the loss brings its score close to the truth, but the image barely changes: the loss only fools the predictor. A method that computes reflection separately (the official 3DGS-DR) brings back about nine tenths. The fix lies in the representation, not the loss</li>
-            <li>A high image score (PSNR) can hide wrong motion: on a textureless surface, sliding sideways leaves the image unchanged, so errors of more than 70% of the true motion go unnoticed. Among three ways to represent moving scenes, the winner flips with the size of the motion</li>
-            <li>For a glossy object that turns, 4DGS-DR (3DGS-DR, which computes reflection separately, combined with a deformation field) leaves the reflection unused: the highlights are painted onto the surface as color (the reflection part carries at most 1% of their brightness). Three existing fixes cut the normal error from 30° to 7°, but the highlights still do not slide over the surface</li>
+            <li>A high image score (PSNR) can hide wrong motion: on a textureless surface, sliding sideways leaves the image unchanged, so errors of more than 70% of the true motion go unnoticed</li>
+            <li>For a glossy object that turns, 4DGS-DR (3DGS-DR combined with a deformation field) leaves the reflection unused and paints the highlights onto the surface. The cause is the learned deformation: trained in its own frame as a still scene, a rigid object does use the reflection, and its highlights slide like real reflections (figure). In renders that an existing method published for real glossy objects in motion (NeRF-DS), only 28 to 65% of the fine bright detail survives on the moving object, against 77 to 104% on the static background, and PSNR does not show it</li>
+            <li>For a translucent object turning under a fixed light, each frame looks right, but in the video the bumps swim over the surface: the model explains the changing shading with wrong motion. Shading fixed in the world (a function of position and normal), with one rigid pose per frame estimated from the images (within 0.1°), removes the swimming. LPIPS and t-LPIPS rate the swimming result as the better one; flow error and VMAF catch it</li>
           </ul>
           <div class="tags"><span class="tag">PyTorch</span><span class="tag">3D Gaussian Splatting</span><span class="tag">4D Gaussian Splatting</span><span class="tag">Differentiable Rendering</span></div>
           <div class="links">
             <a href="https://github.com/Pero1031/3dgs-toy" target="_blank" rel="noopener">View on GitHub →</a>
-            <a href="https://github.com/Pero1031/3dgs-toy#experiments" target="_blank" rel="noopener">Gloss, motion, color and translucency experiments (GitHub) →</a>
+            <a href="https://github.com/Pero1031/3dgs-toy/blob/main/docs/problems.md" target="_blank" rel="noopener">Problems found and what is still open (GitHub) →</a>
           </div>
         </div>
       </article>
@@ -244,7 +243,7 @@
           <ul>
             <li>Adding gloss: small highlights alone look like white paint. A broad sheen over the whole lit side, which keeps the object's color, makes them look glossy. The amount comes from the lighting estimated from the image's shading</li>
             <li>It suits round objects with clear shading and a medium or dark color, such as fruit. On flat or near-white objects it changes little</li>
-            <li>Removing gloss: diffuse shading is fitted as a smooth function of the shape, and the light above the fit is removed. On rendered images this is more accurate than a published highlight remover (TSHRNet, ICCV 2023) and leaves matte objects unchanged. On photographs with many shadows or uneven color it still breaks</li>
+            <li>Removing gloss: diffuse shading is fitted as a smooth function of the shape, and the light above the fit is removed. On rendered images this is more accurate than a published highlight remover (TSHRNet, ICCV 2023) and leaves matte objects unchanged. On photographs with many shadows or uneven color it still fails</li>
             <li>Shape estimation: with shapes estimated by MoGe-2, the broad sheen is kept, but not the position of small highlights</li>
           </ul>
           <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Material Editing</span><span class="tag">Gloss Perception</span><span class="tag">Monocular Geometry</span></div>

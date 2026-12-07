@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>So Kohinata Portfolio</title>
-  <meta name="description" content="分光レンダラー、3D Gaussian Splatting、BRDF の計測、質感の視覚実験、チームでの乗換アプリ開発の作品集。">
+  <meta name="description" content="3D Gaussian Splatting、拡散モデルと単一画像からの3D生成、分光レンダラー、BRDF の計測、質感の視覚実験、チームでの乗換アプリ開発の作品集。">
   <link rel="canonical" href="https://pero1031.github.io/">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="So Kohinata Portfolio">
   <meta property="og:title" content="So Kohinata Portfolio">
-  <meta property="og:description" content="分光レンダラー、3D Gaussian Splatting、BRDF の計測、質感の視覚実験、チームでの乗換アプリ開発の作品集。">
+  <meta property="og:description" content="3D Gaussian Splatting、拡散モデルと単一画像からの3D生成、分光レンダラー、BRDF の計測、質感の視覚実験、チームでの乗換アプリ開発の作品集。">
   <meta property="og:url" content="https://pero1031.github.io/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:image" content="https://pero1031.github.io/assets/ogp.jpg">
@@ -53,8 +53,8 @@
     <p class="en" lang="en">Measured, Perceived, Rendered.</p>
     <p class="lead">
       画像から3Dを復元・生成する技術が、本物の光の振る舞いをどこまで再現できるかを、物理ベースの正解と人の知覚の両方から確かめています。
-      3D Gaussian Splatting・4DGS と拡散モデルを PyTorch で一から実装し、光沢・動き・半透明で、どこがなぜ崩れるかを調べました。たとえば、単一画像から3Dを作るモデル(Zero-1-to-3)は、半透明さの情報を内部に持っているのに、生成する裏側には使っていませんでした。
-      正解の画像を作るために、光を波長ごとに計算する3Dレンダラーを C++ で0から作り、Mitsuba 3 と突き合わせて検証しています。修士研究では、半透明の質感を人が何で感じ取るかを、視覚実験で調べています。
+      3D Gaussian Splatting・4DGS と拡散モデルを PyTorch で一から実装し、光沢のある物・動く物・半透明の物で、どこを、なぜ間違えるかを調べました。たとえば、単一画像から3Dを作るモデル(Zero-1-to-3)は、半透明さの情報を内部に持っているのに、生成する裏側には使っていませんでした。
+      正解の画像を作るために、光を波長ごとに計算する3Dレンダラーを C++ で一から作り、Mitsuba 3 と突き合わせて検証しています。修士研究では、半透明の質感を人が何で感じ取るかを、視覚実験で調べています。
       研究とは別に、4人のチームで乗換アプリを1年半開発し、バックエンドを担当して、いまも運用しています。
     </p>
     <div class="btns">
@@ -72,17 +72,17 @@
       <div class="grid five">
         <div class="card">
           <h3>画像から3Dを復元する</h3>
-          <p>3D Gaussian Splatting と 4DGS を PyTorch で一から実装し、光沢・動き・照明の変化で、どこがなぜ崩れるかを、正解と突き合わせて調べました。</p>
+          <p>3D Gaussian Splatting と 4DGS を PyTorch で一から実装し、光沢のある物体・動く物体・半透明の物体で、どこを、なぜ間違えるかを、正解と突き合わせて調べました。形を変えずに動く物体については、直し方も見つけました。</p>
           <div class="links"><a href="#work-3dgs-toy">3DGS 実装 →</a><a href="#work-3dgs">3DGS 再照明 →</a></div>
         </div>
         <div class="card">
           <h3>生成モデルを一から書く</h3>
-          <p>拡散モデル(DDPM・DDIM)を一から書き、単一画像から3Dを作るモデルが、見えない側の半透明をどう作るかを、物理ベースの正解と人の評定で調べました。</p>
+          <p>拡散モデル(DDPM・DDIM)を一から書き、単一画像から3Dを作るモデルが、見えない側をどう描くかを、物理ベースの正解と人の評定で調べました。</p>
           <div class="links"><a href="#work-i3d">画像から3D生成 →</a></div>
         </div>
         <div class="card">
-          <h3>光を計算して正解を創る</h3>
-          <p>光を波長ごとに計算するレンダラーを C++ で0から作り、Mitsuba 3 と 23 シーンで突き合わせて、正解として使える精度を確かめました。</p>
+          <h3>光を計算して正解を作る</h3>
+          <p>光を波長ごとに計算するレンダラーを C++ で一から作り、Mitsuba 3 と 23 シーンで突き合わせて、正解として使える精度を確かめました。</p>
           <div class="links"><a href="#work-goldray">GoLD_rayt →</a></div>
         </div>
         <div class="card">
@@ -121,13 +121,13 @@
           <h3>GoLD_rayt</h3>
           <p class="tagline">光を波長ごとに計算して、質感を数値で作り分ける、自作の3Dレンダラー</p>
           <p>
-            卒業研究で、分光放射計で金を測り、波長ごとに計算する方法(分光)と、RGB の3色で計算する方法とで、色がどれだけ違うかを調べました。
+            卒業研究では、分光放射計で金を測り、波長ごとに計算する方法(分光)と、RGB の3色で計算する方法とで、色がどれだけ違うかを調べました。
             その研究を自分のコードで再現するために作り始め、いまは、人の見え方に近い絵を描くことを目指して作り続けています。
           </p>
           <ul>
             <li>金の彫像を2つの方法で描き比べると、色の違いは、昼の光で平均 1.7、白熱電球の光で 2.6(1 で見分けられ、2〜3 ではっきり違う目安)</li>
             <li>写真のようにホワイトバランスをかけると、ろうそくの光の下では違いが約4倍に広がり、どの画面でもはっきり見える</li>
-            <li>カメラも再現: 特許の設計どおりのレンズ、露出、センサーのノイズ、RAW の書き出し。RAW は一般的な現像ソフトで現像しても、色が 1% 以内で一致する</li>
+            <li>カメラも再現: 特許の設計どおりのレンズ、露出、センサーのノイズ、RAW の書き出し。RAW は一般的な現像ソフトで現像しても、レンダラーの色と 1% 以内で一致する</li>
             <li>Mitsuba 3 と 23 シーンで突き合わせ、ノイズの範囲で一致(途中で見つけたバグも修正)。材質は金属・ガラス・肌・髪から、実測の BRDF、蛍光、金属塗装のきらめき(2025 年の論文を実装)まで</li>
             <li>GPU でも描けるようにしている(CUDA・OptiX)</li>
           </ul>
@@ -156,12 +156,12 @@
           <h3>3D Gaussian Splatting の取り込みと再照明</h3>
           <p class="tagline">写真から作った3Dを、GoLD_rayt の中で光を計算して描く / GoLD_rayt の機能</p>
           <p>
-            3D Gaussian Splatting(3DGS)は、多視点の写真から「その照明での見え方」を再現する方法です。反射率や散乱のような物理量は持たないので、照明を変えると崩れます。
-            そこで GoLD_rayt に、撮影から作った3Dを取り込む仕組みを作りました。
+            3D Gaussian Splatting(3DGS)は、多視点の写真から「その照明での見え方」を再現する方法です。反射率や散乱のような物理量は持たないので、照明を変えると正しく描けません。
+            そこで GoLD_rayt に、撮影した写真から作った3Dを取り込む仕組みを作りました。
           </p>
           <ul>
             <li>3DGS の粒子や、そこから取り出したメッシュを読み込み、撮影のままの見た目でも、金やガラスに差し替えても、同じ照明の下で描ける</li>
-            <li>粒子をそのまま光線で追跡するので、中に置いた鏡やガラス玉に、撮影した部屋が映り込み、屈折する</li>
+            <li>粒子をメッシュに変えずに直接レイトレーシングするので、中に置いた鏡やガラス玉に、撮影した部屋が映り込み、屈折する</li>
             <li>照明を変えられる 3DGS(R3DG, ECCV 2024)を学習して正解と比べると、ロウ(半透明)の像は陰影が正解の2倍以上強く出て、不透明に見えてしまう。学習を5倍に延ばしても変わらない。半透明な物の見え方は、修士研究のテーマでもある</li>
           </ul>
           <div class="tags"><span class="tag">C++</span><span class="tag">3D Gaussian Splatting</span><span class="tag">Relighting</span><span class="tag">Ray Tracing</span><span class="tag">Subsurface Scattering</span><span class="tag">PyTorch</span><span class="tag">CUDA</span></div>
@@ -175,30 +175,29 @@
       <!-- 3DGS from scratch -->
       <article class="work" id="work-3dgs-toy">
         <div class="media">
-          <img class="contain narrow" src="assets/gs-gloss-motion.webp" width="256" height="784" alt="回る光沢のあるウサギの像を、固定した視点から見た動画。上から、正解、4DGS-DR、動きと法線を固定する工夫を加えた 4DGS-DR" loading="lazy">
+          <img class="contain narrow" src="assets/gs-gloss-objframe.webp" width="256" height="768" alt="回る光沢物体を固定した視点から見た動画。上から、正解、変形を学習する 4DGS-DR、反射のモデルはそのままで、物体の座標系で学習したもの" loading="lazy">
           <p class="credit">
-            回る光沢物体を、学習に使っていない固定の視点から見たもの。上から、正解(レンダラーの絵)、4DGS-DR、動きと法線を固定する工夫を加えた 4DGS-DR。正解ではハイライトが表面の上を滑るが、学習したものではハイライトが表面に付いたまま回る。<br>
-            Model: Stanford Bunny(<a href="https://graphics.stanford.edu/data/3Dscanrep/" target="_blank" rel="noopener">Stanford 3D Scanning Repository</a>)。変更: 穴埋め、模様と材質の適用、レンダリング。
+            回る光沢物体を、学習に使っていない固定の視点から見たもの。上から、正解(レンダラーの絵)、変形を学習する 4DGS-DR、反射のモデルはそのままで、物体の座標系で学習したもの。真ん中ではハイライトがぼやけて表面に塗り付けられ、下では正解と同じように表面の上を滑る。
           </p>
         </div>
         <div class="body">
-          <h3>3D Gaussian Splatting のスクラッチ実装と、崩れる条件の検証</h3>
-          <p class="tagline">3DGS と 4DGS を PyTorch で一から書き、光沢面と動くシーンで、どこがなぜ崩れるかを正解と突き合わせて調べた</p>
+          <h3>3D Gaussian Splatting のスクラッチ実装と、どこを間違えるかの検証</h3>
+          <p class="tagline">3DGS と 4DGS を PyTorch で一から書き、光沢のある物体・動く物体・半透明の物体で、どこを、なぜ間違えるかを正解と突き合わせて調べた。形を変えずに動く物体では、直し方まで示した</p>
           <p>
             外部の 3DGS ライブラリは使わず、公式の実装では CUDA で書かれている微分可能ラスタライザも PyTorch で書きました。
-            GoLD_rayt で描いた正解画像や、動きの式が分かっているデータと比べて、どこがなぜ崩れるかを調べています。
+            GoLD_rayt で描いた正解画像や、動きの式が分かっているデータと比べて、どこを、なぜ間違えるかを調べています。
           </p>
           <ul>
-            <li>4DGS は、公開データ(D-NeRF)の人の動きも再現できる(PSNR 34.7 dB)。自作のラスタライザは、素朴な実装と画像も勾配も一致することを確かめた</li>
-            <li>金の像は、形と照明が同じ拡散面の像より、PSNR が 16〜17 dB 低い。学習に使った視点でも同じくらい悪いので、原因は新しい視点への汎化ではなく、表現力の不足。球面調和関数の次数を上げても直らない</li>
+            <li>4DGS は、公開データ(D-NeRF)の人の動きも再現できる(PSNR 34.7 dB)。自作のラスタライザは、1画素ずつ計算する単純な実装と、画像も勾配も一致することを確かめた</li>
             <li>光沢の知覚実験で使われる灰色の物体では、つやの強い面のハイライトの約1割しか再現できない。人の光沢感を予測するモデル(CLIP の特徴から学習)の値を損失に加えると、予測値は正解に近づくが、画像はほとんど変わらず、予測モデルをだましただけだった。反射を別に計算する手法(3DGS-DR の公式実装)では約9割が戻る。直すべきは損失関数ではなく、表現のほう</li>
-            <li>画質の指標(PSNR)が高くても、動きは間違えていることがある。模様のない面では、表面が横に滑っても画像が変わらないため、真の動きの7割を超える誤差でも見逃される。3つの表し方は、動きの大小で得意・不得意が逆になる</li>
-            <li>回る光沢物体を、反射を別に計算する手法(3DGS-DR)に変形場を組み合わせた 4DGS-DR で学習すると、ハイライトは反射として計算されず、表面に色として塗り付けられる(反射の成分が担うのは明るさの1%以下)。法線の誤差は既存の3つの工夫で 30° から 7° に下がったが、ハイライトは表面の上を滑らないまま</li>
+            <li>画質の指標(PSNR)が高くても、動きは間違えていることがある。模様のない面では、表面が横に滑っても画像が変わらないため、真の動きの7割を超える誤差でも見逃される</li>
+            <li>回る光沢物体を、反射を別に計算する手法(3DGS-DR)に変形場を組み合わせた 4DGS-DR で学習すると、反射の計算が使われず、ハイライトは色として表面に塗り付けられる。原因は変形の学習にあった。形の変わらない物体なら、物体と一緒に回る座標系で、止まったシーンとして学習すると反射の計算が使われ、ハイライトが正解と同じように表面を滑る(図)。実物の動く光沢物体(NeRF-DS)について既存手法が公開している結果を見ると、細かいハイライトは、動く物体の上では 28〜65% しか残らない(動かない背景では 77〜104%)。PSNR にはこの差が表れない</li>
+            <li>半透明の物体を固定した光の下で回すと、どのコマも1枚の画像としては正しいのに、動画では凹凸の陰影が表面の上を流れていく。陰影の変化を、間違った動きで説明してしまうためだった。陰影を物体ではなく空間に固定し(位置と法線で決まる関数にする)、時刻ごとの物体の向きを画像から推定する(誤差 0.1° 以内)と、流れは消える。LPIPS と t-LPIPS は流れるほうを良いと判定し、オプティカルフローの誤差と VMAF はこの違いを検出できる</li>
           </ul>
           <div class="tags"><span class="tag">PyTorch</span><span class="tag">3D Gaussian Splatting</span><span class="tag">4D Gaussian Splatting</span><span class="tag">Differentiable Rendering</span></div>
           <div class="links">
             <a href="https://github.com/Pero1031/3dgs-toy" target="_blank" rel="noopener">GitHub で見る →</a>
-            <a href="https://github.com/Pero1031/3dgs-toy#experiments" target="_blank" rel="noopener">光沢面・動き・色・半透明の検証(GitHub)→</a>
+            <a href="https://github.com/Pero1031/3dgs-toy/blob/main/docs/problems.md" target="_blank" rel="noopener">分かった問題と未解決の点(GitHub)→</a>
           </div>
         </div>
       </article>
@@ -213,13 +212,13 @@
           <h3>単一画像からの3D生成は、半透明を保つか</h3>
           <p class="tagline">拡散モデルを PyTorch で一から書き、単一画像から3Dを作る既存のモデルが半透明をどう扱うかを、物理ベースの正解と人の評定で調べた</p>
           <p>
-            DDPM、classifier-free guidance、DDIM を一から実装し、Zero-1-to-3 のサンプリングも学習済みの重みの上に自分で書きました。
+            DDPM、classifier-free guidance、DDIM を一から実装し、Zero-1-to-3 も、学習済みの重みを使い、サンプリングの処理を自分で書きました。
             修士研究の刺激画像を入力にして、見えない側を、パストレーシングで描いた正解と、同じ形の不透明な物体と比べています。
           </p>
           <ul>
-            <li>Zero-1-to-3 は見えない側を、18 条件すべてで本物より陰影を強く作る。半透明と不透明を入れ分けると、出力も正しい向きには変わるが、変化の大きさは本物の 1/5〜1/3 しかない</li>
+            <li>Zero-1-to-3 は見えない側を、18 条件すべてで本物より陰影を強く描く。入力を半透明と不透明で入れ替えると、出力も正しい向きには変わるが、変化の大きさは本物の 1/5〜1/3 しかない</li>
             <li>一方、人が感じる半透明さは、Zero-1-to-3 の内部の特徴からかなり正確に予測できる(石鹸の写真で、人の評定との相関 0.93。従来の画像の特徴では 0.69)。これを物差しに使うと、本物は裏から見たほうが半透明に見えるのに、生成された裏側は入力した表の値をそのまま引き継いでいる</li>
-            <li>その特徴を半透明の方向へ動かしても、生成はほとんど応えない。石鹸の写真の範囲で最も半透明な端まで動かしても、本物の裏側との差は4分の1ほどしか縮まらず、光沢のある見た目のまま。情報は持っているのに、生成される見た目にはほとんど使われていない</li>
+            <li>その特徴を半透明の方向へ動かしても、生成される見た目はほとんど変わらない。石鹸の写真の範囲で最も半透明な端まで動かしても、本物の裏側との差は4分の1ほどしか縮まらず、光沢のある見た目のまま。情報は持っているのに、生成される見た目にはほとんど使われていない</li>
           </ul>
           <div class="tags"><span class="tag">PyTorch</span><span class="tag">Diffusion Models</span><span class="tag">Zero-1-to-3</span><span class="tag">TripoSR</span><span class="tag">Single-image 3D</span><span class="tag">Translucency</span></div>
           <div class="links">
@@ -245,7 +244,7 @@
           <ul>
             <li>光沢を足す: 小さなハイライトだけを足すと、白い塗料が付いたように見える。照らされた側全体に広い光沢を重ね、物体の色味を保つと、光沢として見える。足す量は、画像の陰影から推定した照明で決める</li>
             <li>果物のように、丸くて陰影がはっきりし、色が中くらいから暗い物体に向く。平たい物や白に近い物では、ほとんど変わらない</li>
-            <li>光沢を消す: 陰影を形の滑らかな関数として当てはめ、はみ出た分を取り除く。描画した画像では、既存の除去手法(TSHRNet, ICCV 2023)より正確で、つや消しの物体には手を付けない。写真では、影や色むらの多い場面でまだ崩れる</li>
+            <li>光沢を消す: 陰影を形の滑らかな関数として当てはめ、はみ出た分を取り除く。描画した画像では、既存の除去手法(TSHRNet, ICCV 2023)より正確で、つや消しの物体には手を付けない。写真では、影や色むらの多い場面ではまだうまくいかない</li>
             <li>形の推定: MoGe-2 で推定した形でも、広い光沢は保たれる。細いハイライトの位置までは保たれない</li>
           </ul>
           <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Material Editing</span><span class="tag">Gloss Perception</span><span class="tag">Monocular Geometry</span></div>
@@ -290,7 +289,7 @@
           <h3>はまこく(team 301)</h3>
           <p class="tagline">横浜国立大学から横浜駅へ、最速ルートを案内する乗換アプリ / 4人で開発・バックエンド担当</p>
           <p>
-            構内から横浜駅まで、バス・電車・シェアサイクル・徒歩を組み合わせて、最も早く着く経路を探す Web アプリです(はまこく Exp.)。
+            大学から横浜駅まで、バス・電車・シェアサイクル・徒歩を組み合わせて、最も早く着く経路を探す Web アプリです(はまこく Exp.)。
             構内のシェアサイクルの台数や、走っているバスを見られる地図(はまこく Map)もあります。
             公共交通オープンデータ(ODPT)とシェアサイクルの空き情報を使っています。
             4人のチームで1年半開発し、いまも運用と改良を続けています。「公共交通オープンデータチャレンジ2026」にも出場します。
@@ -321,12 +320,12 @@
           <p>
             2次元の分光放射計(SR-5100)と、光源側とサンプル側の2台のロボットアーム(DENSO VP-6242)で、BRDF を測るシステムです。
             画像として測る分光放射計なので、1回の撮影で、サンプル上の場所ごとに少しずつ違う角度の反射を、まとめて測れます。
-            以前の計測システムを、整理し直して作り直しています。
+            以前の計測システムを、構成を整理して作り直しています。
           </p>
           <ul>
             <li>アームの姿勢から、サンプル上の各点の入射角と観測角を計算する。以前のシステムの計算結果と一致することを確かめた</li>
             <li>模擬の機器で、校正から測定、BRDF の解析まで通しで動く。以前のシステムにあった約 11% のずれを補正でき、模擬データでは正しい値をほぼそのまま復元できる</li>
-            <li>実機のドライバと安全の仕組み(速度の上限、衝突の検査、中止)は完成し、アームの動きはブラウザの3Dアニメーションで事前に確かめられる。実機での試験はこれから</li>
+            <li>実機のドライバと安全の仕組み(速度の上限、衝突の検査、非常停止)は完成し、アームの動きはブラウザの3Dアニメーションで事前に確かめられる。実機での試験はこれから</li>
           </ul>
           <div class="tags"><span class="tag">C++</span><span class="tag">BRDF Measurement</span><span class="tag">Spectroradiometer</span><span class="tag">Robot Arms</span><span class="tag">Simulation</span><span class="tag">CMake</span><span class="tag">OpenCV</span></div>
           <div class="links">
